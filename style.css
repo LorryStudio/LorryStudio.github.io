@@ -1,0 +1,162 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    overflow-x: hidden;
+}
+
+html {
+    min-height: 100%;
+    background: #163259 url('images/bg-night.png') center / cover fixed no-repeat;
+}
+
+img {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+}
+
+body {
+    margin: 0;
+    color: #fff;
+    font-family: Consolas, Hack, "Liberation Mono", monospace;
+}
+
+.container {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: 100px auto 80px;
+    padding: 25px 25px 30px;
+    border: 3px solid #fff;
+    background: rgba(255, 255, 255, .12);
+    box-shadow: 2px 0 12px rgba(0, 0, 0, .2);
+    line-height: 1.5;
+}
+
+h1, p {
+    margin: 0 0 15px;
+}
+
+.container p {
+    text-align: justify;
+}
+
+h1 {
+    font-size: 1.5em;
+}
+
+.stamp {
+    max-width: 100%;
+    height: auto;
+}
+
+.container p:last-child {
+    margin-bottom: 0;
+}
+
+.tv-stamp {
+    display: block;
+    margin: 0 0 15px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.tv-stamp img {
+    display: block;
+}
+
+.tv-stamp .rad {
+    display: none;
+}
+
+.tv-stamp[aria-pressed="true"] img:first-child {
+    display: none;
+}
+
+.tv-stamp[aria-pressed="true"] .rad {
+    display: block;
+}
+
+@media (hover: hover) {
+    html:not(.phone) .tv-stamp:hover img:first-child {
+        display: none;
+    }
+
+    html:not(.phone) .tv-stamp:hover .rad {
+        display: block;
+    }
+}
+
+.footer {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    margin: -80px auto 20px;
+}
+
+.footer-moon {
+    position: absolute;
+    left: 28px;
+    top: 0;
+    -webkit-transform: translateY(-18px);
+    transform: translateY(-18px);
+}
+
+.discord {
+    position: absolute;
+    left: 137px;
+    top: 15px;
+    z-index: 1;
+}
+
+.discord img {
+    opacity: 1;
+    display: block;
+    width: 20px;
+    height: auto;
+}
+
+.footer-cat {
+    display: block;
+    width: 160px;
+    height: auto;
+    margin-left: 180px;
+}
+@media (max-width: 750px) {
+    html {
+        background-attachment: scroll;
+    }
+
+    .container {
+        margin: 0 auto;
+    }
+
+    .footer {
+        -webkit-transform: translateY(80px);
+        transform: translateY(80px);
+    }
+}
+
+
+@media (min-width: 321px) and (max-width: 519px) {
+    .container {
+        margin-top: calc((100vw - 320px) / 2);
+    }
+}
+
+@media (min-width: 520px) and (max-width: 750px) {
+    .container {
+        margin-top: 100px;
+    }
+}
+
+@media (max-width: 319px) {
+    .footer-cat {
+        margin-left: calc(100vw - 140px);
+    }
+}
